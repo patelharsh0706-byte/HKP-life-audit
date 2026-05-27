@@ -1,0 +1,36 @@
+# Personal data — never push
+synthetic-data/
+memory/episodic/episodes.jsonl
+memory/vector/chroma/
+prof_feedback/
+projects/
+nanoclaw-v2/
+
+# Audit log entries contain emails, names, payment details — keep only template + README
+audit-log/2026-*.md
+
+# Transcripts & books (copyright)
+transcript-*.txt
+study/Books/
+
+# Env & secrets
+.env
+.env.local
+**/.env
+**/.env.local
+
+# Build artifacts
+.next/
+node_modules/
+.DS_Store
+.firecrawl/
+excalidraw/
+
+# Python cache
+__pycache__/
+**/__pycache__/
+*.pyc
+*.pyo
+
+# Claude local settings
+.claude/settings.local.json

@@ -1,0 +1,438 @@
+{
+  "_meta": {
+    "version": "1.0.0",
+    "created": "2026-04-04",
+    "architecture": "Paperclip AI — Chief of Staff Hierarchy",
+    "project": "HKP Life Audit",
+    "owner": "Alex Rivera",
+    "adapter": "claude (local)",
+    "model": "claude-sonnet-4-5",
+    "description": "System map linking all 16 agents to their domain data paths. Chief of Staff has cross-domain read access to all 15 domain folders."
+  },
+
+  "knowledge_base": {
+    "root": "/HKP-life-audit/knowledge-base",
+    "description": "User's curated wisdom, frameworks, and advice — organized by domain",
+    "domains": {
+      "business": "/HKP-life-audit/knowledge-base/business",
+      "career": "/HKP-life-audit/knowledge-base/career",
+      "wealth": "/HKP-life-audit/knowledge-base/wealth",
+      "health": "/HKP-life-audit/knowledge-base/health",
+      "philosophy": "/HKP-life-audit/knowledge-base/philosophy"
+    },
+    "agent_mapping": {
+      "chief-of-staff": "/HKP-life-audit/knowledge-base",
+      "business-advisor": "/HKP-life-audit/knowledge-base/business",
+      "career-advisor": "/HKP-life-audit/knowledge-base/career",
+      "wealth-advisor": "/HKP-life-audit/knowledge-base/wealth",
+      "health-advisor": "/HKP-life-audit/knowledge-base/health",
+      "notes-advisor": "/HKP-life-audit/knowledge-base/philosophy"
+    }
+  },
+
+  "hierarchy": {
+    "coordinator": {
+      "slug": "chief-of-staff",
+      "name": "Chief of Staff",
+      "level": 0,
+      "reports_to": null,
+      "working_directory": "/HKP-life-audit/synthetic-data",
+      "read_access": [
+        "/HKP-life-audit/synthetic-data",
+        "/HKP-life-audit/knowledge-base",
+        "/HKP-life-audit/PROMPTS.md",
+        "/HKP-life-audit/vault-structure.json",
+        "/HKP-life-audit/README.md"
+      ],
+      "cross_domain_analysis": true,
+      "delegates_to": [
+        "benefits-advisor",
+        "business-advisor",
+        "career-advisor",
+        "education-advisor",
+        "health-advisor",
+        "identity-advisor",
+        "insurance-advisor",
+        "legal-advisor",
+        "notes-advisor",
+        "real-estate-advisor",
+        "tax-advisor",
+        "travel-advisor",
+        "vehicles-advisor",
+        "warranties-advisor",
+        "wealth-advisor"
+      ]
+    }
+  },
+
+  "domains": {
+    "benefits": {
+      "slug": "benefits-advisor",
+      "name": "Benefits Advisor",
+      "level": 1,
+      "reports_to": "chief-of-staff",
+      "working_directory": "/HKP-life-audit/synthetic-data/benefits",
+      "read_access": ["/HKP-life-audit/synthetic-data/benefits"],
+      "cross_domain_analysis": false,
+      "folder_map": {
+        "00_current": "/HKP-life-audit/synthetic-data/benefits/00_current",
+        "01_prior_2025": "/HKP-life-audit/synthetic-data/benefits/01_prior/2025",
+        "01_prior_2024": "/HKP-life-audit/synthetic-data/benefits/01_prior/2024"
+      },
+      "key_files": [
+        "benefits-summary-2026.txt",
+        "open-enrollment-decisions-2026.txt"
+      ],
+      "skill_file": "/HKP-life-audit/skills/benefits-advisor.yaml"
+    },
+
+    "business": {
+      "slug": "business-advisor",
+      "name": "Business Advisor",
+      "level": 1,
+      "reports_to": "chief-of-staff",
+      "working_directory": "/HKP-life-audit/synthetic-data/business",
+      "read_access": ["/HKP-life-audit/synthetic-data/business"],
+      "cross_domain_analysis": false,
+      "folder_map": {
+        "00_current": "/HKP-life-audit/synthetic-data/business/00_current",
+        "01_prior_2025": "/HKP-life-audit/synthetic-data/business/01_prior/2025",
+        "01_prior_2024": "/HKP-life-audit/synthetic-data/business/01_prior/2024"
+      },
+      "key_files": [
+        "llc-operating-agreement-2026.txt",
+        "revenue-tracker-2026.txt"
+      ],
+      "skill_file": "/HKP-life-audit/skills/business-advisor.yaml"
+    },
+
+    "career": {
+      "slug": "career-advisor",
+      "name": "Career Advisor",
+      "level": 1,
+      "reports_to": "chief-of-staff",
+      "working_directory": "/HKP-life-audit/synthetic-data/career",
+      "read_access": ["/HKP-life-audit/synthetic-data/career"],
+      "cross_domain_analysis": false,
+      "folder_map": {
+        "00_current": "/HKP-life-audit/synthetic-data/career/00_current",
+        "01_prior_2025": "/HKP-life-audit/synthetic-data/career/01_prior/2025",
+        "01_prior_2024": "/HKP-life-audit/synthetic-data/career/01_prior/2024"
+      },
+      "key_files": [
+        "performance-review-2026-H1.txt",
+        "resume-alex-rivera-2026.txt"
+      ],
+      "skill_file": "/HKP-life-audit/skills/career-advisor.yaml"
+    },
+
+    "education": {
+      "slug": "education-advisor",
+      "name": "Education Advisor",
+      "level": 1,
+      "reports_to": "chief-of-staff",
+      "working_directory": "/HKP-life-audit/synthetic-data/education",
+      "read_access": ["/HKP-life-audit/synthetic-data/education"],
+      "cross_domain_analysis": false,
+      "folder_map": {
+        "00_current": "/HKP-life-audit/synthetic-data/education/00_current",
+        "01_prior_2025": "/HKP-life-audit/synthetic-data/education/01_prior/2025",
+        "01_prior_2024": "/HKP-life-audit/synthetic-data/education/01_prior/2024"
+      },
+      "key_files": [
+        "continuing-ed-plan-2026.txt"
+      ],
+      "skill_file": "/HKP-life-audit/skills/education-advisor.yaml"
+    },
+
+    "health": {
+      "slug": "health-advisor",
+      "name": "Health Advisor",
+      "level": 1,
+      "reports_to": "chief-of-staff",
+      "working_directory": "/HKP-life-audit/synthetic-data/health",
+      "read_access": ["/HKP-life-audit/synthetic-data/health"],
+      "cross_domain_analysis": false,
+      "folder_map": {
+        "00_current": "/HKP-life-audit/synthetic-data/health/00_current",
+        "01_prior_2025": "/HKP-life-audit/synthetic-data/health/01_prior/2025",
+        "01_prior_2024": "/HKP-life-audit/synthetic-data/health/01_prior/2024"
+      },
+      "key_files": [
+        "health-summary-2026.txt"
+      ],
+      "skill_file": "/HKP-life-audit/skills/health-advisor.yaml"
+    },
+
+    "identity": {
+      "slug": "identity-advisor",
+      "name": "Identity Advisor",
+      "level": 1,
+      "reports_to": "chief-of-staff",
+      "working_directory": "/HKP-life-audit/synthetic-data/identity",
+      "read_access": ["/HKP-life-audit/synthetic-data/identity"],
+      "cross_domain_analysis": false,
+      "folder_map": {
+        "00_current": "/HKP-life-audit/synthetic-data/identity/00_current",
+        "01_prior_2025": "/HKP-life-audit/synthetic-data/identity/01_prior/2025",
+        "01_prior_2024": "/HKP-life-audit/synthetic-data/identity/01_prior/2024"
+      },
+      "key_files": [
+        "identity-document-tracker-2026.txt"
+      ],
+      "skill_file": "/HKP-life-audit/skills/identity-advisor.yaml"
+    },
+
+    "insurance": {
+      "slug": "insurance-advisor",
+      "name": "Insurance Advisor",
+      "level": 1,
+      "reports_to": "chief-of-staff",
+      "working_directory": "/HKP-life-audit/synthetic-data/insurance",
+      "read_access": ["/HKP-life-audit/synthetic-data/insurance"],
+      "cross_domain_analysis": false,
+      "folder_map": {
+        "00_current": "/HKP-life-audit/synthetic-data/insurance/00_current",
+        "01_prior_2025": "/HKP-life-audit/synthetic-data/insurance/01_prior/2025",
+        "01_prior_2024": "/HKP-life-audit/synthetic-data/insurance/01_prior/2024"
+      },
+      "key_files": [
+        "auto-policy-progressive-2026.txt",
+        "homeowners-policy-2026.txt",
+        "umbrella-policy-2026.txt"
+      ],
+      "skill_file": "/HKP-life-audit/skills/insurance-advisor.yaml"
+    },
+
+    "legal": {
+      "slug": "legal-advisor",
+      "name": "Legal Advisor",
+      "level": 1,
+      "reports_to": "chief-of-staff",
+      "working_directory": "/HKP-life-audit/synthetic-data/legal",
+      "read_access": ["/HKP-life-audit/synthetic-data/legal"],
+      "cross_domain_analysis": false,
+      "folder_map": {
+        "00_current": "/HKP-life-audit/synthetic-data/legal/00_current",
+        "01_prior_2025": "/HKP-life-audit/synthetic-data/legal/01_prior/2025",
+        "01_prior_2024": "/HKP-life-audit/synthetic-data/legal/01_prior/2024"
+      },
+      "key_files": [
+        "estate-plan-summary-2026.txt",
+        "nda-techstart-2026.txt"
+      ],
+      "skill_file": "/HKP-life-audit/skills/legal-advisor.yaml"
+    },
+
+    "notes": {
+      "slug": "notes-advisor",
+      "name": "Notes Advisor",
+      "level": 1,
+      "reports_to": "chief-of-staff",
+      "working_directory": "/HKP-life-audit/synthetic-data/notes",
+      "read_access": ["/HKP-life-audit/synthetic-data/notes"],
+      "cross_domain_analysis": false,
+      "folder_map": {
+        "00_current": "/HKP-life-audit/synthetic-data/notes/00_current",
+        "01_prior_2025": "/HKP-life-audit/synthetic-data/notes/01_prior/2025",
+        "01_prior_2024": "/HKP-life-audit/synthetic-data/notes/01_prior/2024"
+      },
+      "key_files": [
+        "life-goals-2026.txt"
+      ],
+      "skill_file": "/HKP-life-audit/skills/notes-advisor.yaml"
+    },
+
+    "real-estate": {
+      "slug": "real-estate-advisor",
+      "name": "Real Estate Advisor",
+      "level": 1,
+      "reports_to": "chief-of-staff",
+      "working_directory": "/HKP-life-audit/synthetic-data/real-estate",
+      "read_access": ["/HKP-life-audit/synthetic-data/real-estate"],
+      "cross_domain_analysis": false,
+      "folder_map": {
+        "00_current": "/HKP-life-audit/synthetic-data/real-estate/00_current",
+        "01_prior_2025": "/HKP-life-audit/synthetic-data/real-estate/01_prior/2025",
+        "01_prior_2024": "/HKP-life-audit/synthetic-data/real-estate/01_prior/2024"
+      },
+      "key_files": [
+        "primary-residence-2026.txt"
+      ],
+      "skill_file": "/HKP-life-audit/skills/real-estate-advisor.yaml"
+    },
+
+    "taxes": {
+      "slug": "tax-advisor",
+      "name": "Tax Advisor",
+      "level": 1,
+      "reports_to": "chief-of-staff",
+      "working_directory": "/HKP-life-audit/synthetic-data/taxes",
+      "read_access": ["/HKP-life-audit/synthetic-data/taxes"],
+      "cross_domain_analysis": false,
+      "folder_map": {
+        "00_current": "/HKP-life-audit/synthetic-data/taxes/00_current",
+        "01_prior_2025": "/HKP-life-audit/synthetic-data/taxes/01_prior/2025",
+        "01_prior_2024": "/HKP-life-audit/synthetic-data/taxes/01_prior/2024"
+      },
+      "key_files": [
+        "2025-1099-DIV-Vanguard.txt",
+        "2026-Estimated-tax-worksheet.txt",
+        "2026-W2-Acme-Corp.txt"
+      ],
+      "skill_file": "/HKP-life-audit/skills/tax-advisor.yaml"
+    },
+
+    "travel": {
+      "slug": "travel-advisor",
+      "name": "Travel Advisor",
+      "level": 1,
+      "reports_to": "chief-of-staff",
+      "working_directory": "/HKP-life-audit/synthetic-data/travel",
+      "read_access": ["/HKP-life-audit/synthetic-data/travel"],
+      "cross_domain_analysis": false,
+      "folder_map": {
+        "00_current": "/HKP-life-audit/synthetic-data/travel/00_current",
+        "01_prior_2025": "/HKP-life-audit/synthetic-data/travel/01_prior/2025",
+        "01_prior_2024": "/HKP-life-audit/synthetic-data/travel/01_prior/2024"
+      },
+      "key_files": [
+        "loyalty-programs-2026.txt"
+      ],
+      "skill_file": "/HKP-life-audit/skills/travel-advisor.yaml"
+    },
+
+    "vehicles": {
+      "slug": "vehicles-advisor",
+      "name": "Vehicles Advisor",
+      "level": 1,
+      "reports_to": "chief-of-staff",
+      "working_directory": "/HKP-life-audit/synthetic-data/vehicles",
+      "read_access": ["/HKP-life-audit/synthetic-data/vehicles"],
+      "cross_domain_analysis": false,
+      "folder_map": {
+        "00_current": "/HKP-life-audit/synthetic-data/vehicles/00_current",
+        "01_prior_2025": "/HKP-life-audit/synthetic-data/vehicles/01_prior/2025",
+        "01_prior_2024": "/HKP-life-audit/synthetic-data/vehicles/01_prior/2024"
+      },
+      "key_files": [
+        "vehicle-summary-2026.txt"
+      ],
+      "skill_file": "/HKP-life-audit/skills/vehicles-advisor.yaml"
+    },
+
+    "warranties": {
+      "slug": "warranties-advisor",
+      "name": "Warranties Advisor",
+      "level": 1,
+      "reports_to": "chief-of-staff",
+      "working_directory": "/HKP-life-audit/synthetic-data/warranties",
+      "read_access": ["/HKP-life-audit/synthetic-data/warranties"],
+      "cross_domain_analysis": false,
+      "folder_map": {
+        "00_current": "/HKP-life-audit/synthetic-data/warranties/00_current",
+        "01_prior_2025": "/HKP-life-audit/synthetic-data/warranties/01_prior/2025",
+        "01_prior_2024": "/HKP-life-audit/synthetic-data/warranties/01_prior/2024"
+      },
+      "key_files": [
+        "warranty-tracker-2026.txt"
+      ],
+      "skill_file": "/HKP-life-audit/skills/warranties-advisor.yaml"
+    },
+
+    "wealth": {
+      "slug": "wealth-advisor",
+      "name": "Wealth Advisor",
+      "level": 1,
+      "reports_to": "chief-of-staff",
+      "working_directory": "/HKP-life-audit/synthetic-data/wealth",
+      "read_access": ["/HKP-life-audit/synthetic-data/wealth"],
+      "cross_domain_analysis": false,
+      "folder_map": {
+        "00_current": "/HKP-life-audit/synthetic-data/wealth/00_current",
+        "01_prior_2025": "/HKP-life-audit/synthetic-data/wealth/01_prior/2025",
+        "01_prior_2024": "/HKP-life-audit/synthetic-data/wealth/01_prior/2024"
+      },
+      "key_files": [
+        "net-worth-snapshot-2026.txt",
+        "investment-strategy-2026.txt"
+      ],
+      "skill_file": "/HKP-life-audit/skills/wealth-advisor.yaml"
+    }
+  },
+
+  "context_dependencies": {
+    "career-advisor":      ["identity", "education", "wealth", "notes"],
+    "business-advisor":    ["career", "wealth", "identity"],
+    "health-advisor":      ["benefits", "insurance", "notes"],
+    "wealth-advisor":      ["taxes", "benefits", "real-estate", "business"],
+    "tax-advisor":         ["wealth", "business", "real-estate", "benefits"],
+    "insurance-advisor":   ["wealth", "real-estate", "vehicles", "benefits"],
+    "real-estate-advisor": ["wealth", "taxes", "insurance"],
+    "legal-advisor":       ["wealth", "identity", "business"],
+    "travel-advisor":      ["wealth", "benefits"],
+    "benefits-advisor":    ["wealth", "taxes", "career"],
+    "education-advisor":   ["career", "wealth", "identity"],
+    "identity-advisor":    ["notes", "career", "health"],
+    "chief-of-staff":      ["ALL"]
+  },
+
+  "routing_rules": [
+    {
+      "trigger": "life audit OR blind spots OR optimize my life",
+      "route_to": "chief-of-staff",
+      "action": "cross_domain_scan_then_delegate"
+    },
+    {
+      "trigger": "wealth OR net worth OR invest OR portfolio OR 15%",
+      "route_to": "wealth-advisor",
+      "escalate_to": "chief-of-staff"
+    },
+    {
+      "trigger": "tax OR 1099 OR W2 OR estimated payment OR deduction",
+      "route_to": "tax-advisor",
+      "escalate_to": "chief-of-staff"
+    },
+    {
+      "trigger": "insurance OR policy OR premium OR coverage OR umbrella",
+      "route_to": "insurance-advisor",
+      "escalate_to": "chief-of-staff"
+    },
+    {
+      "trigger": "career OR promotion OR resume OR salary OR performance",
+      "route_to": "career-advisor",
+      "escalate_to": "chief-of-staff"
+    },
+    {
+      "trigger": "health OR lab results OR doctor OR fitness OR wellness",
+      "route_to": "health-advisor",
+      "escalate_to": "chief-of-staff"
+    },
+    {
+      "trigger": "real estate OR mortgage OR home equity OR HELOC OR property",
+      "route_to": "real-estate-advisor",
+      "escalate_to": "chief-of-staff"
+    },
+    {
+      "trigger": "legal OR estate plan OR will OR trust OR contract",
+      "route_to": "legal-advisor",
+      "escalate_to": "chief-of-staff"
+    },
+    {
+      "trigger": "travel OR points OR miles OR loyalty OR flight OR hotel",
+      "route_to": "travel-advisor",
+      "escalate_to": "chief-of-staff"
+    },
+    {
+      "trigger": "benefits OR 401k OR HSA OR RSU OR open enrollment",
+      "route_to": "benefits-advisor",
+      "escalate_to": "chief-of-staff"
+    }
+  ],
+
+  "agent_count": {
+    "total": 16,
+    "coordinators": 1,
+    "specialists": 15
+  }
+}
